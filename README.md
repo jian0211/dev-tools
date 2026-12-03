@@ -1,49 +1,54 @@
 # dev-tools
 
-개인 개발 생산성과 이해를 돕는 AI 에이전트 스킬·프롬프트 저장소.
+**日本語** | [한국어](README.ko.md)
 
-## 도구 목록
+個人開発のワークフローで繰り返し使う AI エージェント用スキルとプロンプトを管理するリポジトリです。  
+各ツールは **コーディングエージェントへの自動インストール（`SKILL.md`）** と **Web・モバイルチャットへのコピペ利用（`PROMPT.md`）** の両方に対応しています。
 
-| 이름 | 용도 | 에이전트 스킬 | 웹·모바일 복붙 |
+## 収録ツール
+
+| 名前 | 概要 | エージェント用 | チャット用 |
 | --- | --- | --- | --- |
-| **brief-html** | 설계·코드·PR·버그·방안 비교를 단일 오프라인 HTML(Stripe 톤 · Node Flow · 용어 팝오버 · 실패 추적 3문항)로 정리 | [`SKILL.md`](skills/brief-html/SKILL.md) | [`PROMPT.md`](skills/brief-html/PROMPT.md) |
+| `brief-html` | 設計・コード・PR・バグ原因・比較案を単一オフライン HTML（フロー図・用語ポップオーバー・理解確認クイズ）で整理 | [`SKILL.md`](skills/brief-html/SKILL.md) | [`PROMPT.md`](skills/brief-html/PROMPT.md) |
 
-## 사용법
+## 使い方
 
-### 1. 코딩 에이전트 자동 설치 (Claude Code · Codex · Cursor · Antigravity 등)
+### 1. コーディングエージェントへ自動インストール（Claude Code・Codex・Cursor・Antigravity など）
 
 ```bash
-# 전역 설치 (모든 프로젝트에서 사용)
-npx skills add jian0211/dev-tools@brief-html -g
+# リポジトリ内のスキルから選んでインストール
+npx skills add jian0211/dev-tools
 
-# 현재 프로젝트에만 설치
-npx skills add jian0211/dev-tools@brief-html
+# 特定のスキルだけグローバル（-g）にインストール（例: brief-html）
+npx skills add jian0211/dev-tools@<skill-name> -g
 ```
 
-### 2. 웹·모바일 채팅 (ChatGPT · Claude · Gemini)
+### 2. Web・モバイルチャット（ChatGPT・Claude・Gemini）
 
-1. [`skills/brief-html/PROMPT.md`](skills/brief-html/PROMPT.md)를 열고 우측 상단 **Copy raw file** 버튼을 클릭한다.
-2. 채팅창에 그대로 붙여넣고 분석할 코드·설계·버그·비교안을 이어서 전달한다.
-3. 자주 쓴다면 Claude **Projects**, Gemini **Gems**, ChatGPT **맞춤 지침/GPTs**에 한 번만 저장해 둔다.
+1. 使いたいツールの `skills/<skill-name>/PROMPT.md` を開き、**Copy raw file** をクリックします。
+2. チャット欄にそのまま貼り付け、対象となるコードや設計などを続けて入力します。
+3. 頻繁に使う場合は、Claude **Projects**・Gemini **Gems**・ChatGPT **カスタム指示 / GPTs** に登録しておくと便利です。
 
-### 3. `npx` 없이 수동 복사
+### 3. `npx` を使わず手動コピーする場合
 
 ```bash
 git clone --depth=1 https://github.com/jian0211/dev-tools.git /tmp/dev-tools
-cp -r /tmp/dev-tools/skills/brief-html ~/.claude/skills/brief-html
+cp -r /tmp/dev-tools/skills/<skill-name> ~/.claude/skills/<skill-name>
 ```
 
-## 디렉터리 규칙
+## ディレクトリ構成と追加ルール
 
 ```text
 dev-tools/
-├── README.md
+├── README.md              # 日本語（メイン）
+├── README.ko.md           # 한국어
 └── skills/
-    └── <tool-name>/
-        ├── SKILL.md     # Agent Skills 표준 (YAML frontmatter + 지침 본문)
-        └── PROMPT.md    # 웹 복붙용 (YAML frontmatter를 제외한 동일 본문)
+    └── <skill-name>/
+        ├── SKILL.md       # Agent Skills 標準（YAML frontmatter + 指示本文）
+        ├── PROMPT.md      # チャット貼り付け用（YAML frontmatter を除いた同一本文）
+        └── references/    # 任意：参考テンプレートやサンプルファイル
 ```
 
-- 도구 1개 = `skills/<tool-name>/` 폴더 1개로 관리한다 (`SKILL.md`의 `name:`과 폴더명을 일치시킨다).
-- `SKILL.md`와 `PROMPT.md`는 같은 폴더에 두고 수정 시 함께 동기화한다.
-- 스킬 외 일반 스크립트·설정은 필요할 때 루트에 별도 폴더(`scripts/`, `configs/` 등)로 추가한다.
+- **1ツール = 1フォルダ**：フォルダ名と `SKILL.md` の `name:` フィールドを小文字のケバブケース（`kebab-case`）で一致させます。
+- **同期ルール**：同じフォルダ内の `SKILL.md` と `PROMPT.md` は更新時に内容を揃えます。
+- **スキル以外のツール**：一般的なスクリプトや設定を追加する場合は、ルート直下に専用フォルダ（`scripts/`、`configs/` など）を設けます。
