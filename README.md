@@ -1,51 +1,49 @@
 # dev-tools
 
-유명 스킬을 내 워크플로에 맞게 고쳐 두고, 써본 뒤 좋고 나쁨을 남기는 저장소.
+개인 개발 생산성과 이해를 돕는 AI 에이전트 스킬·프롬프트 저장소.
 
-有名なスキルを自分のワークフローに合わせて直し、使ったあとに向き不向きを残すリポジトリ。
+## 도구 목록
 
-Depth 1 is a stage, depth 2 is a skill name, depth 3 is `scripts/` or `references/` only when needed.
+| 이름 | 용도 | 에이전트 스킬 | 웹·모바일 복붙 |
+| --- | --- | --- | --- |
+| **brief-html** | 설계·코드·PR·버그·방안 비교를 단일 오프라인 HTML(Stripe 톤 · Node Flow · 용어 팝오버 · 실패 추적 3문항)로 정리 | [`SKILL.md`](skills/brief-html/SKILL.md) | [`PROMPT.md`](skills/brief-html/PROMPT.md) |
 
-## Stages
+## 사용법
 
-| Folder | What it holds |
-| --- | --- |
-| [01-spec](01-spec/) | 무엇을 만들지 글로 남긴다. 조사와 스펙. / 何を作るか書く。調査と仕様。 |
-| [02-design](02-design/) | 어떻게 만들지 정한다. 구조, API, 작업 분해. / どう作るか決める。構造、API、作業分解。 |
-| [03-implement](03-implement/) | 만든다. 환경 구성도 여기. / 作る。環境構築もここ。 |
-| [04-test](04-test/) | 맞는지 본다. 테스트와 리뷰. / 合っているか確かめる。テストとレビュー。 |
-| [05-maintain](05-maintain/) | 나간 것을 고친다. 장애, 수정, 리팩터. / 出したものを直す。障害、修正、リファクタ。 |
+### 1. 코딩 에이전트 자동 설치 (Claude Code · Codex · Cursor · Antigravity 등)
 
-## Skill folder
+```bash
+# 전역 설치 (모든 프로젝트에서 사용)
+npx skills add jian0211/dev-tools@brief-html -g
 
-```text
-03-implement/karpathy-guidelines/
-  SKILL.md
-  README.md
-  trial.md
-  scripts/       # only when needed
-  references/    # only when needed
+# 현재 프로젝트에만 설치
+npx skills add jian0211/dev-tools@brief-html
 ```
 
-Names use lowercase letters and hyphens. Do not repeat the stage name. Keep one copy in the stage where it is used most, and link it from other stage READMEs.
+### 2. 웹·모바일 채팅 (ChatGPT · Claude · Gemini)
 
-Status is `trial`, `adopted`, or `dropped`. Unused skills stay `trial`.
+1. [`skills/brief-html/PROMPT.md`](skills/brief-html/PROMPT.md)를 열고 우측 상단 **Copy raw file** 버튼을 클릭한다.
+2. 채팅창에 그대로 붙여넣고 분석할 코드·설계·버그·비교안을 이어서 전달한다.
+3. 자주 쓴다면 Claude **Projects**, Gemini **Gems**, ChatGPT **맞춤 지침/GPTs**에 한 번만 저장해 둔다.
 
-Explanations of a skill or a stage are written in Korean and Japanese. Headings, fields, and status values stay in English.
+### 3. `npx` 없이 수동 복사
 
-## Add a skill
+```bash
+git clone --depth=1 https://github.com/jian0211/dev-tools.git /tmp/dev-tools
+cp -r /tmp/dev-tools/skills/brief-html ~/.claude/skills/brief-html
+```
 
-1. Create a skill folder under the stage.
-2. Rewrite `SKILL.md` as the trigger you will actually use, not as a summary of the source.
-3. Put the source, license, and a Korean and Japanese explanation in `README.md`.
-4. Fill `trial.md` after using it once.
-5. Add a status and a one-line note to that stage README.
+## 디렉터리 규칙
 
-## 06-styles
+```text
+dev-tools/
+├── README.md
+└── skills/
+    └── <tool-name>/
+        ├── SKILL.md     # Agent Skills 표준 (YAML frontmatter + 지침 본문)
+        └── PROMPT.md    # 웹 복붙용 (YAML frontmatter를 제외한 동일 본문)
+```
 
-출력 방식만 바꾸는 것은 단계 밖에 둔다. 원문은 가져오지 않고, 그 버전의 링크만 남긴다.
-
-話し方だけを変えるものは段階の外に置く。原文は持ち込まず、そのバージョンのリンクだけ残す。
-
-- [attention-span 0.8](06-styles/attention-span/)
-
+- 도구 1개 = `skills/<tool-name>/` 폴더 1개로 관리한다 (`SKILL.md`의 `name:`과 폴더명을 일치시킨다).
+- `SKILL.md`와 `PROMPT.md`는 같은 폴더에 두고 수정 시 함께 동기화한다.
+- 스킬 외 일반 스크립트·설정은 필요할 때 루트에 별도 폴더(`scripts/`, `configs/` 등)로 추가한다.
