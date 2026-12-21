@@ -194,3 +194,4 @@ metadata:
 - 2026-12-21 재사용 기본 방법: 복사 후 고침(C). UPSTREAM.md + LICENSE 필수 (ji).
 - 2026-12-21 재사용 기본 방법 변경: 복사 후 고침 → **참고 자료 기반 직접 만들기**. 라이선스 파일 불필요, frontmatter `inspired-by` 에 원본·커밋 기록 (ji).
 - 2026-12-21 원본 변경 자동 감지: 보류. 필요해지면 추가 (ji).
+- 2026-12-21 페이즈 1 착수: 뼈대(README 한국어 · workflow 지도 · 스텝 카드 4장)와 spec-interview · verify-before-done · finding-verifier · stop-checks 작성 (trial). 실제 작업에 써 보기는 아직.
